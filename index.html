@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>إرسال معلومات</title>
+</head>
+<body>
+
+    <h2>أدخل اسمك ولقبك</h2>
+
+    <input type="text" id="firstName" placeholder="الاسم"><br><br>
+    <input type="text" id="lastName" placeholder="اللقب"><br><br>
+    <input type="number" id="phone" placeholder="phone"><br><br>
+
+
+    <button onclick="send()">إرسال</button>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3AciruFHycNVl6TGJxpGuNDjBR1UAefnUiW5lIznv4hewZsEjhW1pgqdYlYltfNK4yQ/exec"; // ضع هنا رابط السكربت /exec
+
+        function send() {
+            const data = {
+                firstName: document.getElementById("firstName").value,
+                lastName: document.getElementById("lastName").value,
+                phone: document.getElementById("phone").value,
+            };
+
+            fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify(data)
+            })
+            .then(res => res.text())
+            .then(msg => alert("تم الإرسال بنجاح"))
+            .catch(err => alert("فشل الإرسال"));
+        }
+    </script>
+
+</body>
+</html>
